@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — Visitor Moments</title>
+  <link rel="stylesheet" href="frontend/css/styles.css">
+</head>
+<body class="visitor-body">
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">V</span><span>visitor<span class="brand-light">moments</span></span></a><nav><a href="slideshow.html">Live slideshow</a><a href="admin.html">Admin</a></nav></header>
+  <main class="hero-wrap">
+    <section class="hero-copy"><span class="eyebrow">A LITTLE MOMENT, A BIG MEMORY</span><h1>Every visit deserves<br><em>a place in our story.</em></h1><p>Share a photo, leave a memory, and see your moment appear on our display.</p>
+      <div class="feature-row"><span>✦ Simple & quick</span><span>◉ Your consent matters</span></div>
+    </section>
+    <section class="form-card">
+      <div class="card-heading"><div><span class="eyebrow">GUEST CHECK-IN</span><h2>Share your moment</h2></div><span class="step-pill">01 / 02</span></div>
+      <form id="visitorForm">
+        <label for="visitorName">Your full name</label><input id="visitorName" name="name" placeholder="e.g. Aanya Shah" required maxlength="80">
+        <label for="visitorPhone">Mobile number</label><input id="visitorPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" required>
+        <label class="upload-zone" for="photos"><span class="upload-icon">↑</span><strong>Choose your photos</strong><small>JPG, PNG or WEBP · Up to 5 MB each</small><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+        <div id="preview" class="preview-grid"></div>
+        <label class="consent"><input id="consent" type="checkbox" required><span>I agree that these photos may be shown on the public slideshow. I understand I can request removal.</span></label>
+        <button class="btn btn-primary" type="submit">Submit photos <span>→</span></button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+      <p class="privacy-note">🔒 Your photos are used only for this visitor slideshow.</p>
+    </section>
+  </main>
+  <footer class="site-footer">Made for sharing good moments <span>•</span> <a href="slideshow.html">View the display</a></footer>
+  <script src="frontend/js/app.js"></script>
+</body></html>

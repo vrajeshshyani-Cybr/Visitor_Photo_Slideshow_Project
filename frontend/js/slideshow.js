@@ -1,0 +1,5 @@
+const empty=document.getElementById('emptyState'),slide=document.getElementById('slide'),image=document.getElementById('slideImage'),nameEl=document.getElementById('slideName'),count=document.getElementById('slideCount');let photos=[],index=0,lastKey='';
+function load(){const db=JSON.parse(localStorage.getItem('visitorMoments')||'{"photos":[]}');const next=db.photos||[];const key=next.map(p=>p.id).join('|');if(key!==lastKey){photos=next;lastKey=key;if(index>=photos.length)index=0;show();}}
+function show(){if(!photos.length){empty.classList.remove('hidden');slide.classList.add('hidden');return;}empty.classList.add('hidden');slide.classList.remove('hidden');const p=photos[index];image.src=p.data;nameEl.textContent=p.name;count.textContent=`${index+1} / ${photos.length}`;}
+function advance(){if(photos.length>1){index=(index+1)%photos.length;show();}}
+load();setInterval(load,3000);setInterval(advance,7000);
